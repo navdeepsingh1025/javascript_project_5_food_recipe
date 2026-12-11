@@ -39,14 +39,20 @@ const searchRecipe = () => {
 searchRecipe();
 
 let showData = (recipe) => {
+  // Check if recipe is null or empty
+  if (!recipe || recipe.length === 0) {
+    food.innerHTML = `<h3 style="text-align:center; color:red;">No recipes found!</h3>`;
+    return;
+  }
+
   food.innerHTML = recipe
     .map(
       (meal) => `
     <div style="text-align:center">
-    <div>
-    <img src=${meal.strMealThumb} style="width:220px; border-radius: 10px; border: 2px solid blue" />
-    </div>
-    <h5 style="margin:10px">${meal.strMeal}</h5>
+      <div>
+        <img src="${meal.strMealThumb}" style="width:220px; border-radius: 10px; border: 2px solid blue" />
+      </div>
+      <h5 style="margin:10px">${meal.strMeal}</h5>
     </div>
     `
     )
